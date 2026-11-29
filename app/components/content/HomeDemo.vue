@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The demo panel under the hero: the live /demo game embedded in the HUD tile.
+// The demo panel under the hero: the multiplayer template, live on its own host (demo.<domain>), embedded in the HUD tile.
 // BASE Jump's full version runs on its own host (airsports.<domain>).
 withDefaults(defineProps<{
   label?: string
@@ -15,7 +15,7 @@ withDefaults(defineProps<{
   alt: 'BASE Jump, a multiplayer MavonEngine demo running in the browser'
 })
 
-const { airsportsUrl } = useRuntimeConfig().public
+const { airsportsUrl, demoUrl } = useRuntimeConfig().public
 
 // Hide the iframe until the game has had a moment to paint, so it doesn't flash.
 const visible = ref(false)
@@ -32,7 +32,7 @@ onMounted(() => {
       <div class="glass hud rounded-2xl p-2.5 shadow-[0_50px_140px_-50px_rgba(116,199,236,0.4)]">
         <div class="relative rounded-[10px] overflow-hidden">
           <iframe
-            src="/demo"
+            :src="demoUrl"
             :title="alt"
             loading="lazy"
             sandbox="allow-scripts allow-same-origin"

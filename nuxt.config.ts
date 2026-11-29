@@ -1,12 +1,13 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import type { OnLoadArgs, PluginBuild } from 'esbuild'
 import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
 import glsl from 'vite-plugin-glsl'
 
-// The BASE jump demo runs on its own host (the basejump container, behind Caddy): airsports.<the site's domain>
+// The demos run on their own hosts, behind Caddy: BASE jump (the basejump container) on airsports.<the site's domain>,
+// the multiplayer template (the multiplayer container, what `npx @mavonengine/cli create` scaffolds) on demo.<domain>
 const siteUrl = new URL(/^https?:\/\//.test(process.env.NUXT_PUBLIC_SITE_URL ?? '') ? process.env.NUXT_PUBLIC_SITE_URL! : `https://${process.env.NUXT_PUBLIC_SITE_URL || 'localhost'}`)
 const airsportsUrl = `${siteUrl.protocol}//airsports.${siteUrl.host}`
+const demoUrl = `${siteUrl.protocol}//demo.${siteUrl.host}`
 
 const glslEsbuildPlugin = {
   name: 'glsl',
@@ -55,24 +56,27 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      airsportsUrl
+      airsportsUrl,
+      demoUrl
     }
-  },
-
-  routeRules: {
-    // the demo used to be a page here
-    '/demo/BASEJumpGame': { redirect: { to: airsportsUrl, statusCode: 301 } },
-    // The forum lives outside the app at /community; Nuxt UI localizes links to it on German pages
-    '/de/community': { redirect: { to: '/community', statusCode: 301 } },
-    // Short links, e.g. from the multiplayer template's NPC
-    '/logic-graphs': { redirect: { to: '/core-concepts/logic-graphs', statusCode: 301 } },
-    '/material-graphs': { redirect: { to: '/core-concepts/material-graphs', statusCode: 301 } }
   },
 
   build: {
     // Core's dist imports without file extensions, which Node can't resolve: bundle it (the logic graph demos
     // render on the server too)
     transpile: ['@mavonengine/core']
+  },
+
+  routeRules: {
+    // the demo used to be a page here
+    '/demo/BASEJumpGame': { redirect: { to: airsportsUrl, statusCode: 301 } },
+    // the multiplayer demo used to be a page here too
+    '/demo': { redirect: { to: demoUrl, statusCode: 301 } },
+    // The forum lives outside the app at /community; Nuxt UI localizes links to it on German pages
+    '/de/community': { redirect: { to: '/community', statusCode: 301 } },
+    // Short links, e.g. from the multiplayer template's NPC
+    '/logic-graphs': { redirect: { to: '/core-concepts/logic-graphs', statusCode: 301 } },
+    '/material-graphs': { redirect: { to: '/core-concepts/material-graphs', statusCode: 301 } }
   },
 
   sourcemap: {
@@ -120,9 +124,6 @@ export default defineNuxtConfig({
       }
     },
     resolve: {
-      alias: {
-        '@template/server': fileURLToPath(new URL('../template-multiplayer/server/src', import.meta.url))
-      },
       // Rapier isn't deduped: each demo resolves its own, and they stay on 0.18.2, whose character controller doesn't
       // stall the way 0.20+'s does
       dedupe: ['three', 'vue']
@@ -132,10 +133,7 @@ export default defineNuxtConfig({
   typescript: {
     tsConfig: {
       compilerOptions: {
-        noImplicitOverride: false,
-        paths: {
-          '@template/server/*': ['../../template-multiplayer/server/src/*']
-        }
+        noImplicitOverride: false
       }
     }
   },
