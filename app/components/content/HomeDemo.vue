@@ -35,7 +35,7 @@ onMounted(() => {
             :src="demoUrl"
             :title="alt"
             loading="lazy"
-            sandbox="allow-scripts allow-same-origin"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
             class="block w-full h-[600px] border-0"
             :style="{ visibility: visible ? 'visible' : 'hidden' }"
           />
