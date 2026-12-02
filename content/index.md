@@ -71,15 +71,15 @@ No more piecing together libraries. MavonEngine ships rendering, physics, networ
     ::::
 
     ::::home-feature{icon="i-lucide-sparkles" title="Particle Effects Framework"}
-    Built-in effects — rain and smoke ready to use. Custom shader support for unique particle visuals.
+    Fire, smoke, sparks, dust, explosions, debris, rain and snow, blown by the wind and bouncing off the scene. Place them in the editor, play them from [logic graphs](/core-concepts/particles#in-logic-graphs), or build your own on the pooled emitter.
     ::::
 
     ::::home-feature{icon="i-lucide-map" title="Scenes Shared by Client & Server"}
-    One JSON scene file for both sides — the client builds what is rendered, the server builds colliders and game logic. Save in the editor and the server reloads the map for every connected player. [Logic graphs](/core-concepts/logic-graphs) add game logic without code, on the client or the server.
+    One JSON scene file for both sides — the client builds what is rendered, the server builds colliders and game logic. Save in the editor and the server reloads the map for every connected player. [Logic graphs](/core-concepts/logic-graphs) add game logic without code, on the client or the server. Sculpt [terrain](/core-concepts/terrain), paint grass and scatter models with brushes.
     ::::
 
     ::::home-feature{icon="i-lucide-puzzle" title="Engine Plugins"}
-    Official plugins for chat, accounts, a database, mail, notifications and monitoring, installed with `mavonengine install` or from the dashboard and the editor. `mavonengine build` ships only the assets your game uses. Plugins can add editor tooling and tools for AI assistants.
+    Official plugins for chat, accounts, a database, mail, notifications, monitoring and the [Poly Haven and ambientCG asset libraries](/tooling/asset-libraries), installed with `mavonengine install` or from the dashboard and the editor. `mavonengine build` ships only the assets your game uses. Plugins can add editor tooling and tools for AI assistants.
     ::::
 
     ::::home-feature{icon="i-lucide-glasses" title="VR & Gamepad Support"}
@@ -191,11 +191,11 @@ Ready-to-use prefabs built by the community — from environment assets to gamep
 #default
   :::div{class="g2"}
     ::::home-prefab{title="Grass" tag="WIND · LOD" tone="green" video="/static/grassPrefab.mp4" video-title="MavonEngine Three.js Game Engine — Grass Prefab with Wind Simulation"}
-    Lush, performant grass fields with wind simulation and LOD support. Configure density, sway, and color in seconds.
+    Grass painted onto the terrain with brushes, bending in the wind field and pushed aside by players, with LOD out to the horizon.
     ::::
 
-    ::::home-prefab{title="Water" tag="3 LOD · SHADER" tone="sapphire" video="/static/waterPrefab.mp4" video-title="MavonEngine Three.js Game Engine — Water Shader Prefab"}
-    Basic water shader with 3 LOD levels and basic customizations — ready to use out of the box.
+    ::::home-prefab{title="Water" tag="WAVES · UNDERWATER" tone="sapphire" video="/static/waterPrefab.mp4" video-title="MavonEngine Three.js Game Engine — Water Shader Prefab"}
+    Gerstner waves, reflections, refraction, foam, a wet shore and an underwater view, in an outline you shape in the editor.
     ::::
   :::
 ::

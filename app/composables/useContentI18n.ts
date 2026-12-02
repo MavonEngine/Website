@@ -20,6 +20,9 @@ const EN_TO_DE: Record<string, string> = {
   'vr': 'vr',
   'logic-graphs': 'logik-graphen',
   'material-graphs': 'material-graphen',
+  'terrain': 'terrain',
+  'particles': 'partikel',
+  'auto-lod': 'auto-lod',
   'tooling': 'werkzeuge',
   'cli': 'cli',
   'plugins': 'plugins',
@@ -32,6 +35,7 @@ const EN_TO_DE: Record<string, string> = {
   'mail': 'mail',
   'notifications': 'benachrichtigungen',
   'admin-panel': 'admin-panel',
+  'asset-libraries': 'asset-bibliotheken',
   'networking': 'netzwerk',
   'server': 'server',
   'client': 'client',
@@ -44,6 +48,7 @@ const EN_TO_DE: Record<string, string> = {
   'prefabs': 'prefabs',
   'grass': 'gras',
   'water': 'wasser',
+  'sky': 'himmel',
   'creating-a-prefab': 'prefab-erstellen',
   'showcase': 'showcase'
 }

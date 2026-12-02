@@ -82,15 +82,15 @@ Kein Zusammenstückeln mehr von Bibliotheken. MavonEngine liefert Rendering, Phy
     ::::
 
     ::::home-feature{icon="i-lucide-sparkles" title="Partikeleffekte-Framework"}
-    Eingebaute Effekte — Regen und Rauch sofort einsatzbereit. Unterstützung für eigene Shader für einzigartige Partikelvisualisierungen.
+    Feuer, Rauch, Funken, Staub, Explosionen, Trümmer, Regen und Schnee, vom Wind verweht und von der Szene abprallend. Im Editor platzieren, aus [Logik-Graphen](/de/kernkonzepte/partikel#in-logik-graphen) abspielen oder eigene auf dem gepoolten Emitter bauen.
     ::::
 
     ::::home-feature{icon="i-lucide-map" title="Szenen für Client & Server"}
-    Eine JSON-Szenendatei für beide Seiten — der Client baut, was gerendert wird, der Server Collider und Spiellogik. Im Editor speichern und der Server lädt die Karte für alle verbundenen Spieler neu. [Logik-Graphen](/de/kernkonzepte/logik-graphen) bringen Spiellogik ohne Code, auf dem Client oder dem Server.
+    Eine JSON-Szenendatei für beide Seiten — der Client baut, was gerendert wird, der Server Collider und Spiellogik. Im Editor speichern und der Server lädt die Karte für alle verbundenen Spieler neu. [Logik-Graphen](/de/kernkonzepte/logik-graphen) bringen Spiellogik ohne Code, auf dem Client oder dem Server. [Terrain](/de/kernkonzepte/terrain) formen, Gras malen und Modelle mit Pinseln verstreuen.
     ::::
 
     ::::home-feature{icon="i-lucide-puzzle" title="Engine-Plugins"}
-    Offizielle Plugins für Chat, Accounts, eine Datenbank, Mail, Benachrichtigungen und Monitoring, installiert mit `mavonengine install` oder aus dem Dashboard und dem Editor. `mavonengine build` liefert nur die Assets aus, die dein Spiel nutzt. Plugins können Werkzeuge für den Editor und Tools für KI-Assistenten mitbringen.
+    Offizielle Plugins für Chat, Accounts, eine Datenbank, Mail, Benachrichtigungen, Monitoring und die [Asset-Bibliotheken von Poly Haven und ambientCG](/de/werkzeuge/asset-bibliotheken), installiert mit `mavonengine install` oder aus dem Dashboard und dem Editor. `mavonengine build` liefert nur die Assets aus, die dein Spiel nutzt. Plugins können Werkzeuge für den Editor und Tools für KI-Assistenten mitbringen.
     ::::
 
     ::::home-feature{icon="i-lucide-glasses" title="VR- & Gamepad-Unterstützung"}
@@ -278,11 +278,11 @@ Sofort einsatzbereite Prefabs aus der Community — von Umgebungs-Assets bis zu 
 #default
   :::div{class="g2"}
     ::::home-prefab{title="Gras" tag="WIND · LOD" tone="green" video="/static/grassPrefab.mp4" video-title="MavonEngine Three.js-Spieleengine — Gras-Prefab mit Windsimulation"}
-    Üppige, performante Grasfelder mit Windsimulation und LOD-Unterstützung. Dichte, Schwingung und Farbe in Sekunden konfigurieren.
+    Gras, mit Pinseln aufs Terrain gemalt, das sich im Windfeld biegt und von Spielern beiseitegedrückt wird, mit LOD bis zum Horizont.
     ::::
 
-    ::::home-prefab{title="Wasser" tag="3 LOD · SHADER" tone="sapphire" video="/static/waterPrefab.mp4" video-title="MavonEngine Three.js-Spieleengine — Wasser-Shader-Prefab"}
-    Einfacher Wasser-Shader mit 3 LOD-Stufen und Grundanpassungen — sofort einsatzbereit.
+    ::::home-prefab{title="Wasser" tag="WAVES · UNDERWATER" tone="sapphire" video="/static/waterPrefab.mp4" video-title="MavonEngine Three.js-Spieleengine — Wasser-Shader-Prefab"}
+    Gerstner-Wellen, Spiegelungen, Refraktion, Schaum, ein nasses Ufer und eine Unterwasseransicht, in einem Umriss, den du im Editor formst.
     ::::
   :::
 ::
