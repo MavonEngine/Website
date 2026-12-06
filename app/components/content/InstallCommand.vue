@@ -9,6 +9,7 @@ const props = withDefaults(defineProps<{ commands?: Command[] }>(), {
     { id: 'sqlite', label: 'sqlite', cmd: 'npx @mavonengine/cli install @mavonengine/sqlite', note: 'SQLite on node:sqlite, migrations per plugin.' },
     { id: 'mail', label: 'mail', cmd: 'npx @mavonengine/cli install @mavonengine/mail', note: 'Queued mail over SMTP or any nodemailer transport.' },
     { id: 'notifications', label: 'notifications', cmd: 'npx @mavonengine/cli install @mavonengine/notifications', note: 'In the game, by mail, or kept in an inbox.' },
+    { id: 'analytics', label: 'analytics', cmd: 'npx @mavonengine/cli install @mavonengine/analytics', note: 'Cookieless visits and game events in the admin panel.' },
     { id: 'monitoring', label: 'monitoring', cmd: 'npx @mavonengine/cli install @mavonengine/http-monitoring', note: 'The live server dashboard in the browser, behind a login.' }
   ]
 })

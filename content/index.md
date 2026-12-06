@@ -59,7 +59,7 @@ No more piecing together libraries. MavonEngine ships rendering, physics, networ
     ::::
 
     ::::home-feature{icon="i-lucide-monitor" title="Advanced 3D Rendering with Three.js"}
-    The full power of Three.js on its WebGPU renderer (WebGL 2 by default), with TSL node materials, [material graphs](/core-concepts/material-graphs) made in the editor, post-processing effects, the three.js inspector and debug modes including wireframe, armature and physics overlays.
+    The full power of Three.js on its WebGPU renderer (WebGL 2 by default), with TSL node materials, [material graphs](/core-concepts/material-graphs) made in the editor, a [physically based sky](/prefabs/sky) with cascaded sun shadows out to kilometres, post-processing effects, the three.js inspector and debug modes including wireframe, armature and physics overlays.
     ::::
 
     ::::home-feature{icon="i-lucide-wifi" title="Real-Time Multiplayer Networking"}
@@ -79,7 +79,7 @@ No more piecing together libraries. MavonEngine ships rendering, physics, networ
     ::::
 
     ::::home-feature{icon="i-lucide-puzzle" title="Engine Plugins"}
-    Official plugins for chat, accounts, a database, mail, notifications, monitoring and the [Poly Haven and ambientCG asset libraries](/tooling/asset-libraries), installed with `mavonengine install` or from the dashboard and the editor. `mavonengine build` ships only the assets your game uses. Plugins can add editor tooling and tools for AI assistants.
+    Official plugins for chat, accounts, a database, mail, notifications, [analytics](/tooling/analytics), monitoring and the [Poly Haven and ambientCG asset libraries](/tooling/asset-libraries), installed with `mavonengine install` or from the dashboard and the editor. `mavonengine build` ships only the assets your game uses. Plugins can add editor tooling and tools for AI assistants.
     ::::
 
     ::::home-feature{icon="i-lucide-glasses" title="VR & Gamepad Support"}
@@ -133,7 +133,7 @@ A level editor that boots inside the running game and stays connected to the ser
 Plug it in. Watch it run.
 
 #description
-Official plugins for chat, accounts, a database, mail, notifications and monitoring — one command each, and the engine wires them together. Plugins can use each other and share the same database.
+Official plugins for chat, accounts, a database, mail, notifications, analytics and monitoring — one command each, and the engine wires them together. Plugins can use each other and share the same database.
 
 #aside
 :::install-command
@@ -153,7 +153,7 @@ Official plugins for chat, accounts, a database, mail, notifications and monitor
 Everything a Live Game Needs
 
 #description
-Accounts, a database, background jobs, mail and notifications — the server side of a game that players keep coming back to. Install the plugins you need, and the engine wires them together.
+Accounts, a database, background jobs, mail, notifications and cookieless analytics — the server side of a game that players keep coming back to. Install the plugins you need, and the engine wires them together.
 
 #extra
   :::home-link-pills
@@ -170,6 +170,8 @@ Accounts, a database, background jobs, mail and notifications — the server sid
       to: /tooling/mail
     - label: Notifications
       to: /tooling/notifications
+    - label: Analytics
+      to: /tooling/analytics
   ---
   :::
 
@@ -291,6 +293,10 @@ Frequently Asked Questions
     With MavonEngine, yes. `player.notify(new LevelUp())` reaches the player in the game, by mail and in an inbox. Mail goes on the server's job queue and is retried when the mail server is down.
     ::::
 
+    ::::home-faq-item{label="Can I add analytics to a browser game without cookies?"}
+    Yes. The `@mavonengine/analytics` plugin counts visits, pageviews and your game's own events on the game server, with no cookies and no addresses kept, and shows them in the admin panel. `@mavonengine/umami` sends them on to Umami. [Analytics docs](/tooling/analytics).
+    ::::
+
     ::::home-faq-item{label="Can I build VR games with Three.js?"}
     Yes. MavonEngine plays your game in a VR headset through WebXR, in a Quest's browser or desktop Chrome with a PC headset. The same game runs on desktop and in VR, and the multiplayer template turns it on wherever the browser can. [VR docs](/core-concepts/vr).
     ::::
@@ -321,7 +327,7 @@ Questions, showcases and announcements from people building with MavonEngine.
 Build Multiplayer 3D Games [Faster]{.accent}
 
 #description
-Server + Client + Physics + Networking + Rendering + VR + Scenes + Animation + Particles + Accounts + Database + Queue + Mail + Plugins + Tooling. **All in one package. All working together. All TypeScript.**
+Server + Client + Physics + Networking + Rendering + VR + Scenes + Animation + Particles + Accounts + Database + Queue + Mail + Analytics + Plugins + Tooling. **All in one package. All working together. All TypeScript.**
 
 #links
 :home-button[Join the community]{to="/community" icon="i-lucide-arrow-right"}

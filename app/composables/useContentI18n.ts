@@ -36,6 +36,7 @@ const EN_TO_DE: Record<string, string> = {
   'notifications': 'benachrichtigungen',
   'admin-panel': 'admin-panel',
   'asset-libraries': 'asset-bibliotheken',
+  'analytics': 'analytik',
   'networking': 'netzwerk',
   'server': 'server',
   'client': 'client',

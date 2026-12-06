@@ -70,7 +70,7 @@ Kein Zusammenstückeln mehr von Bibliotheken. MavonEngine liefert Rendering, Phy
     ::::
 
     ::::home-feature{icon="i-lucide-monitor" title="Erweitertes 3D-Rendering mit Three.js"}
-    Die volle Leistung von Three.js auf seinem WebGPU-Renderer (standardmäßig WebGL 2), mit TSL-Node-Materialien, im Editor gebauten [Material-Graphen](/de/kernkonzepte/material-graphen), Post-Processing-Effekten, dem three.js-Inspector und Debug-Modi wie Wireframe-, Armatur- und Physik-Overlays.
+    Die volle Leistung von Three.js auf seinem WebGPU-Renderer (standardmäßig WebGL 2), mit TSL-Node-Materialien, im Editor gebauten [Material-Graphen](/de/kernkonzepte/material-graphen), einem [physikalisch basierten Himmel](/de/prefabs/himmel) mit kaskadierten Sonnenschatten bis in Kilometer Entfernung, Post-Processing-Effekten, dem three.js-Inspector und Debug-Modi wie Wireframe-, Armatur- und Physik-Overlays.
     ::::
 
     ::::home-feature{icon="i-lucide-wifi" title="Echtzeit-Multiplayer-Netzwerk"}
@@ -90,7 +90,7 @@ Kein Zusammenstückeln mehr von Bibliotheken. MavonEngine liefert Rendering, Phy
     ::::
 
     ::::home-feature{icon="i-lucide-puzzle" title="Engine-Plugins"}
-    Offizielle Plugins für Chat, Accounts, eine Datenbank, Mail, Benachrichtigungen, Monitoring und die [Asset-Bibliotheken von Poly Haven und ambientCG](/de/werkzeuge/asset-bibliotheken), installiert mit `mavonengine install` oder aus dem Dashboard und dem Editor. `mavonengine build` liefert nur die Assets aus, die dein Spiel nutzt. Plugins können Werkzeuge für den Editor und Tools für KI-Assistenten mitbringen.
+    Offizielle Plugins für Chat, Accounts, eine Datenbank, Mail, Benachrichtigungen, [Analytik](/de/werkzeuge/analytik), Monitoring und die [Asset-Bibliotheken von Poly Haven und ambientCG](/de/werkzeuge/asset-bibliotheken), installiert mit `mavonengine install` oder aus dem Dashboard und dem Editor. `mavonengine build` liefert nur die Assets aus, die dein Spiel nutzt. Plugins können Werkzeuge für den Editor und Tools für KI-Assistenten mitbringen.
     ::::
 
     ::::home-feature{icon="i-lucide-glasses" title="VR- & Gamepad-Unterstützung"}
@@ -144,7 +144,7 @@ Ein Level-Editor, der im laufenden Spiel startet und mit dem Server verbunden bl
 Einstecken. Laufen sehen.
 
 #description
-Offizielle Plugins für Chat, Accounts, eine Datenbank, Mail, Benachrichtigungen und Monitoring — je ein Befehl, und die Engine verbindet sie. Plugins können einander nutzen und teilen dieselbe Datenbank.
+Offizielle Plugins für Chat, Accounts, eine Datenbank, Mail, Benachrichtigungen, Analytik und Monitoring — je ein Befehl, und die Engine verbindet sie. Plugins können einander nutzen und teilen dieselbe Datenbank.
 
 #aside
   :::install-command
@@ -174,6 +174,10 @@ Offizielle Plugins für Chat, Accounts, eine Datenbank, Mail, Benachrichtigungen
       label: notifications
       cmd: npx @mavonengine/cli install @mavonengine/notifications
       note: Im Spiel, per Mail oder im Posteingang.
+    - id: analytics
+      label: analytics
+      cmd: npx @mavonengine/cli install @mavonengine/analytics
+      note: Cookielose Besuche und Spiel-Events im Admin-Panel.
     - id: monitoring
       label: monitoring
       cmd: npx @mavonengine/cli install @mavonengine/http-monitoring
@@ -232,7 +236,7 @@ slides:
 Alles, was ein Live-Spiel braucht
 
 #description
-Accounts, eine Datenbank, Hintergrund-Jobs, Mail und Benachrichtigungen — die Serverseite eines Spiels, zu dem Spieler zurückkommen. Installiere die Plugins, die du brauchst, und die Engine verbindet sie.
+Accounts, eine Datenbank, Hintergrund-Jobs, Mail, Benachrichtigungen und cookielose Analytik — die Serverseite eines Spiels, zu dem Spieler zurückkommen. Installiere die Plugins, die du brauchst, und die Engine verbindet sie.
 
 #extra
   :::home-link-pills
@@ -249,6 +253,8 @@ Accounts, eine Datenbank, Hintergrund-Jobs, Mail und Benachrichtigungen — die 
       to: /de/werkzeuge/mail
     - label: Benachrichtigungen
       to: /de/werkzeuge/benachrichtigungen
+    - label: Analytik
+      to: /de/werkzeuge/analytik
   ---
   :::
 
@@ -378,6 +384,10 @@ Häufig gestellte Fragen
     Mit MavonEngine ja. `player.notify(new LevelUp())` erreicht den Spieler im Spiel, per Mail und in einem Posteingang. Mails kommen auf die Job-Warteschlange des Servers und werden erneut versucht, wenn der Mailserver nicht erreichbar ist.
     ::::
 
+    ::::home-faq-item{label="Kann ich einem Browserspiel Analytik ohne Cookies hinzufügen?"}
+    Ja. Das Plugin `@mavonengine/analytics` zählt Besuche, Seitenaufrufe und die eigenen Events deines Spiels auf dem Spielserver, ohne Cookies und ohne Adressen zu speichern, und zeigt sie im Admin-Panel. `@mavonengine/umami` gibt sie an Umami weiter. [Analytik-Doku](/de/werkzeuge/analytik).
+    ::::
+
     ::::home-faq-item{label="Kann ich mit Three.js VR-Spiele bauen?"}
     Ja. MavonEngine spielt dein Spiel über WebXR in einem VR-Headset, im Browser einer Quest oder in Desktop-Chrome mit einem PC-Headset. Dasselbe Spiel läuft auf dem Desktop und in VR, und das Multiplayer-Template schaltet es überall ein, wo der Browser es kann. [VR-Doku](/de/kernkonzepte/vr).
     ::::
@@ -408,7 +418,7 @@ Fragen, Showcases und Ankündigungen von Leuten, die mit MavonEngine bauen.
 Multiplayer-3D-Spiele [schneller]{.accent} bauen
 
 #description
-Server + Client + Physik + Netzwerk + Rendering + VR + Szenen + Animation + Partikel + Accounts + Datenbank + Warteschlange + Mail + Plugins + Tooling. **Alles in einem Paket. Alles zusammenarbeitend. Alles TypeScript.**
+Server + Client + Physik + Netzwerk + Rendering + VR + Szenen + Animation + Partikel + Accounts + Datenbank + Warteschlange + Mail + Analytik + Plugins + Tooling. **Alles in einem Paket. Alles zusammenarbeitend. Alles TypeScript.**
 
 #links
 :home-button[Community beitreten]{to="/community" icon="i-lucide-arrow-right"}
