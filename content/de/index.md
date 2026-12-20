@@ -62,7 +62,7 @@ Kein Zusammenstückeln mehr von Bibliotheken. MavonEngine liefert Rendering, Phy
 #default
   :::div{class="g3"}
     ::::home-feature{icon="i-lucide-layers" title="Full-Stack-Multiplayer-Architektur"}
-    Gemeinsames Entity-System — einmal schreiben, auf Server und Client ausführen. Automatische Zustandssynchronisierung mit Bandbreitenoptimierung, entfernungsbasiertem Culling für Entity-Sichtbarkeit und hash-basierter Änderungserkennung zur Minimierung des Netzwerkverkehrs.
+    Gemeinsames Entity-System — einmal schreiben, auf Server und Client ausführen. Automatische [Zustandssynchronisierung](/de/netzwerk/zustandssync), die jedem Spieler nur die geänderten Entities sendet, entfernungsbasiertes Culling für Entity-Sichtbarkeit und hash-basierte Änderungserkennung zur Minimierung des Netzwerkverkehrs.
     ::::
 
     ::::home-feature{icon="i-lucide-zap" title="Integrierte 3D-Physik mit Rapier"}
@@ -90,7 +90,7 @@ Kein Zusammenstückeln mehr von Bibliotheken. MavonEngine liefert Rendering, Phy
     ::::
 
     ::::home-feature{icon="i-lucide-puzzle" title="Engine-Plugins"}
-    Offizielle Plugins für Chat, Accounts, eine Datenbank, Mail, Benachrichtigungen, [Analytik](/de/werkzeuge/analytik), Monitoring und die [Asset-Bibliotheken von Poly Haven und ambientCG](/de/werkzeuge/asset-bibliotheken), installiert mit `mavonengine install` oder aus dem Dashboard und dem Editor. `mavonengine build` liefert nur die Assets aus, die dein Spiel nutzt. Plugins können Werkzeuge für den Editor und Tools für KI-Assistenten mitbringen.
+    Offizielle Plugins für Chat, Accounts, [Social Logins](/de/werkzeuge/oauth), [Zahlungen](/de/werkzeuge/stripe), [Freunde](/de/werkzeuge/freunde), eine Datenbank, Mail, Benachrichtigungen, [Analytik](/de/werkzeuge/analytik), Monitoring und die [Asset-Bibliotheken von Poly Haven und ambientCG](/de/werkzeuge/asset-bibliotheken), installiert mit `mavonengine install` oder aus dem Dashboard und dem Editor. `mavonengine build` liefert nur die Assets aus, die dein Spiel nutzt. Plugins können Werkzeuge für den Editor und Tools für KI-Assistenten mitbringen.
     ::::
 
     ::::home-feature{icon="i-lucide-glasses" title="VR- & Gamepad-Unterstützung"}
@@ -110,7 +110,7 @@ Kein Zusammenstückeln mehr von Bibliotheken. MavonEngine liefert Rendering, Phy
     ::::
 
     ::::home-feature{icon="i-lucide-key-round" title="Spieler-Accounts"}
-    Anmeldungen, Sitzungen und Gäste, die ihren Fortschritt bei der Registrierung behalten. Jede Verbindung bekommt eine stabile Account-ID. E-Mail-Bestätigung und Passwort-Resets per Mail.
+    Anmeldungen, Sitzungen und Gäste, die ihren Fortschritt bei der Registrierung behalten. Jede Verbindung bekommt eine stabile Account-ID. E-Mail-Bestätigung und Passwort-Resets per Mail, und [Anmeldungen mit Google, Facebook oder jedem OAuth-2-Anbieter](/de/werkzeuge/oauth).
     ::::
 
     ::::home-feature{icon="i-lucide-database" title="Datenbank & Job-Warteschlange"}
@@ -119,6 +119,18 @@ Kein Zusammenstückeln mehr von Bibliotheken. MavonEngine liefert Rendering, Phy
 
     ::::home-feature{icon="i-lucide-bell" title="Mail & Benachrichtigungen"}
     `player.notify(new LevelUp())` erreicht den Spieler im Spiel, per Mail oder zum späteren Lesen. Eingereihte Mails in einem anpassbaren Layout, über SMTP oder jeden nodemailer-Transport.
+    ::::
+
+    ::::home-feature{icon="i-lucide-credit-card" title="Zahlungen & Abos"}
+    Abos und Einmalkäufe über [Stripe](/de/werkzeuge/stripe), mit Checkout, dem Kundenportal und signierten Webhooks. Der Server weiß, wer ein Abo hat, und eine Admin-Seite listet Abos, Bestellungen und Zahlungen.
+    ::::
+
+    ::::home-feature{icon="i-lucide-users" title="Freunde & Präsenz"}
+    [Freundschaftsanfragen](/de/werkzeuge/freunde), Blockieren und wer online ist, mit einer Freundesliste im Spiel, die du umgestalten oder ersetzen kannst, und Logik-Graph-Nodes für jedes Ereignis.
+    ::::
+
+    ::::home-feature{icon="i-lucide-languages" title="Übersetzungen"}
+    [`game.t()`](/de/kernkonzepte/uebersetzungen) in der Sprache des Spielers aus `locales/<locale>.json`, mit Platzhaltern und Pluralformen. Der Server kennt die Sprache jedes Spielers, und die Texte der Plugins, auch ihre Mails, kannst du umformulieren oder übersetzen.
     ::::
   :::
 ::
@@ -144,7 +156,7 @@ Ein Level-Editor, der im laufenden Spiel startet und mit dem Server verbunden bl
 Einstecken. Laufen sehen.
 
 #description
-Offizielle Plugins für Chat, Accounts, eine Datenbank, Mail, Benachrichtigungen, Analytik und Monitoring — je ein Befehl, und die Engine verbindet sie. Plugins können einander nutzen und teilen dieselbe Datenbank.
+Offizielle Plugins für Chat, Accounts, Social Logins, Zahlungen, Freunde, eine Datenbank, Mail, Benachrichtigungen, Analytik und Monitoring — je ein Befehl, und die Engine verbindet sie. Plugins können einander nutzen und teilen dieselbe Datenbank.
 
 #aside
   :::install-command
@@ -158,6 +170,18 @@ Offizielle Plugins für Chat, Accounts, eine Datenbank, Mail, Benachrichtigungen
       label: auth
       cmd: npx @mavonengine/cli install @mavonengine/auth
       note: Spieler-Accounts, Sitzungen und Gastzugang.
+    - id: oauth
+      label: oauth
+      cmd: npx @mavonengine/cli install @mavonengine/oauth
+      note: Anmelden mit Google, Facebook oder jedem OAuth-2-Anbieter.
+    - id: stripe
+      label: stripe
+      cmd: npx @mavonengine/cli install @mavonengine/stripe
+      note: Abos und Einmalkäufe über Stripe Checkout.
+    - id: friends
+      label: friends
+      cmd: npx @mavonengine/cli install @mavonengine/friends
+      note: Freundschaftsanfragen, Blockieren und wer online ist. O öffnet die Liste.
     - id: chat
       label: chat
       cmd: npx @mavonengine/cli install @mavonengine/chat
@@ -236,7 +260,7 @@ slides:
 Alles, was ein Live-Spiel braucht
 
 #description
-Accounts, eine Datenbank, Hintergrund-Jobs, Mail, Benachrichtigungen und cookielose Analytik — die Serverseite eines Spiels, zu dem Spieler zurückkommen. Installiere die Plugins, die du brauchst, und die Engine verbindet sie.
+Accounts, Social Logins, Zahlungen, Freunde, eine Datenbank, Hintergrund-Jobs, Mail, Benachrichtigungen und cookielose Analytik — die Serverseite eines Spiels, zu dem Spieler zurückkommen. Installiere die Plugins, die du brauchst, und die Engine verbindet sie.
 
 #extra
   :::home-link-pills
@@ -245,6 +269,12 @@ Accounts, eine Datenbank, Hintergrund-Jobs, Mail, Benachrichtigungen und cookiel
   links:
     - label: Spieler-Accounts
       to: /de/werkzeuge/auth
+    - label: Social Logins
+      to: /de/werkzeuge/oauth
+    - label: Zahlungen
+      to: /de/werkzeuge/stripe
+    - label: Freunde
+      to: /de/werkzeuge/freunde
     - label: Datenbank
       to: /de/werkzeuge/datenbank
     - label: Job-Warteschlange
@@ -283,8 +313,8 @@ Sofort einsatzbereite Prefabs aus der Community — von Umgebungs-Assets bis zu 
 
 #default
   :::div{class="g2"}
-    ::::home-prefab{title="Gras" tag="WIND · LOD" tone="green" video="/static/grassPrefab.mp4" video-title="MavonEngine Three.js-Spieleengine — Gras-Prefab mit Windsimulation"}
-    Gras, mit Pinseln aufs Terrain gemalt, das sich im Windfeld biegt und von Spielern beiseitegedrückt wird, mit LOD bis zum Horizont.
+    ::::home-prefab{title="Gras" tag="WIND · TYPEN · LOD" tone="green" video="/static/grassPrefab.mp4" video-title="MavonEngine Three.js-Spieleengine — Gras-Prefab mit Windsimulation"}
+    Gras, mit Pinseln aufs Terrain gemalt: bis zu sechzehn Typen pro Schicht, in Büscheln wachsend, mit Samenständen und Blüten, von hinten durchleuchtet, im Wind gebogen und von Spielern beiseitegedrückt, mit LOD bis zum Horizont.
     ::::
 
     ::::home-prefab{title="Wasser" tag="WAVES · UNDERWATER" tone="sapphire" video="/static/waterPrefab.mp4" video-title="MavonEngine Three.js-Spieleengine — Wasser-Shader-Prefab"}
@@ -311,7 +341,7 @@ Die meisten Multiplayer-Browserspiele werden mit Klebeband zusammengehalten. Mav
     ::::
 
     ::::home-feature{number="03" title="Netzwerk integriert"}
-    Entfernungsbasiertes Culling, hash-basierte Änderungserkennung, Bandbreitenüberwachung und automatische Zustandssynchronisierung — alles integriert, nichts angeschraubt.
+    Entfernungsbasiertes Culling, Zustands-Updates, die nur das Geänderte enthalten, Bandbreitenüberwachung und automatische Zustandssynchronisierung — alles integriert, nichts angeschraubt.
     ::::
 
     ::::home-feature{number="04" title="Entwicklererfahrung"}
@@ -388,6 +418,18 @@ Häufig gestellte Fragen
     Ja. Das Plugin `@mavonengine/analytics` zählt Besuche, Seitenaufrufe und die eigenen Events deines Spiels auf dem Spielserver, ohne Cookies und ohne Adressen zu speichern, und zeigt sie im Admin-Panel. `@mavonengine/umami` gibt sie an Umami weiter. [Analytik-Doku](/de/werkzeuge/analytik).
     ::::
 
+    ::::home-faq-item{label="Können sich Spieler in einem Browserspiel mit Google oder Facebook anmelden?"}
+    Ja. Das Plugin `@mavonengine/oauth` fügt Anmeldungen mit Google, Facebook, Discord oder jedem OAuth-2-Anbieter hinzu, in dieselben Accounts wie mit Benutzername und Passwort. Ein Gast, der sich anmeldet, behält seinen Fortschritt. [Doku zu Social Logins](/de/werkzeuge/oauth).
+    ::::
+
+    ::::home-faq-item{label="Kann ich in einem Browserspiel Abos und Käufe im Spiel verkaufen?"}
+    Ja. Das Plugin `@mavonengine/stripe` nimmt Abos und Einmalkäufe über Stripe an: Spieler zahlen in Stripes Checkout, und der Spielserver erfährt von jeder Zahlung über signierte Webhooks, sodass keine Karte je das Spiel erreicht. [Doku zu Zahlungen](/de/werkzeuge/stripe).
+    ::::
+
+    ::::home-faq-item{label="Wie übersetze ich ein Three.js-Spiel in andere Sprachen?"}
+    Lege deine Texte in `locales/<locale>.json` ab und lies sie mit `game.t()`, das in der Sprache des Spielers antwortet, mit Platzhaltern und Pluralformen. Auch der Spielserver kennt die Sprache jedes Spielers, und die Fehlermeldungen und Mails der Plugins werden in denselben Dateien übersetzt. [Doku zu Übersetzungen](/de/kernkonzepte/uebersetzungen).
+    ::::
+
     ::::home-faq-item{label="Kann ich mit Three.js VR-Spiele bauen?"}
     Ja. MavonEngine spielt dein Spiel über WebXR in einem VR-Headset, im Browser einer Quest oder in Desktop-Chrome mit einem PC-Headset. Dasselbe Spiel läuft auf dem Desktop und in VR, und das Multiplayer-Template schaltet es überall ein, wo der Browser es kann. [VR-Doku](/de/kernkonzepte/vr).
     ::::
@@ -418,7 +460,7 @@ Fragen, Showcases und Ankündigungen von Leuten, die mit MavonEngine bauen.
 Multiplayer-3D-Spiele [schneller]{.accent} bauen
 
 #description
-Server + Client + Physik + Netzwerk + Rendering + VR + Szenen + Animation + Partikel + Accounts + Datenbank + Warteschlange + Mail + Analytik + Plugins + Tooling. **Alles in einem Paket. Alles zusammenarbeitend. Alles TypeScript.**
+Server + Client + Physik + Netzwerk + Rendering + VR + Szenen + Animation + Partikel + Accounts + Zahlungen + Datenbank + Warteschlange + Mail + Analytik + Übersetzungen + Plugins + Tooling. **Alles in einem Paket. Alles zusammenarbeitend. Alles TypeScript.**
 
 #links
 :home-button[Community beitreten]{to="/community" icon="i-lucide-arrow-right"}

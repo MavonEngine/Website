@@ -5,6 +5,9 @@ const props = withDefaults(defineProps<{ commands?: Command[] }>(), {
   commands: () => [
     { id: 'create', label: 'create', cmd: 'npx @mavonengine/cli create my-game', note: 'New project with physics and multiplayer, ready in under a minute.' },
     { id: 'auth', label: 'auth', cmd: 'npx @mavonengine/cli install @mavonengine/auth', note: 'Player accounts, sessions and guest play.' },
+    { id: 'oauth', label: 'oauth', cmd: 'npx @mavonengine/cli install @mavonengine/oauth', note: 'Log in with Google, Facebook or any OAuth 2 provider.' },
+    { id: 'stripe', label: 'stripe', cmd: 'npx @mavonengine/cli install @mavonengine/stripe', note: 'Subscriptions and one-off purchases with Stripe Checkout.' },
+    { id: 'friends', label: 'friends', cmd: 'npx @mavonengine/cli install @mavonengine/friends', note: 'Friend requests, blocks and who is online. Press O for the list.' },
     { id: 'chat', label: 'chat', cmd: 'npx @mavonengine/cli install @mavonengine/chat', note: 'In-game chat. Restart the server, press Enter to type.' },
     { id: 'sqlite', label: 'sqlite', cmd: 'npx @mavonengine/cli install @mavonengine/sqlite', note: 'SQLite on node:sqlite, migrations per plugin.' },
     { id: 'mail', label: 'mail', cmd: 'npx @mavonengine/cli install @mavonengine/mail', note: 'Queued mail over SMTP or any nodemailer transport.' },
