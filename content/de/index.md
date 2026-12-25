@@ -46,9 +46,10 @@ MavonEngine ist eine Three.js-Spieleengine für Echtzeit-Browserspiele — die e
 ---
 label: LIVE-DEMO
 title: Spiel es im Browser — ohne Installation.
+fullscreen: Downpour · Vollbild
 multiplayer: BASE Jump · Multiplayer
 single-player: Paper Train · Einzelspieler
-alt: BASE Jump, eine Multiplayer-Demo mit MavonEngine im Browser
+alt: Downpour, ein Multiplayer-Ego-Shooter mit MavonEngine im Browser
 ---
 ::
 

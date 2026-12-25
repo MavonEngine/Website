@@ -59,8 +59,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       airsportsUrl,
-      downpourUrl,
-      demoUrl
+      downpourUrl
     }
   },
 
