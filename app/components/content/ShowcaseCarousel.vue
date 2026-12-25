@@ -3,7 +3,8 @@
 // plugin panels (no `src`: title, description, install command and `shot`, a screenshot or an .mp4; `slot` is the
 // placeholder's label while there is none).
 // Auto-advances every `interval` ms, pauses on hover and focus, and doesn't autoplay under reduced motion.
-// A screenshot slide with `href` links there; `href: airsports` means the BASE Jump host (airsports.<domain>).
+// A screenshot slide with `href` links there; `href: airsports` means the BASE Jump host (airsports.<domain>),
+// `href: downpour` the shooter's (downpour.<domain>).
 type Slide = { title: string, src?: string, alt?: string, tag?: string, desc?: string, cmd?: string, slot?: string, shot?: string, href?: string }
 
 const props = withDefaults(defineProps<{ slides?: Slide[], interval?: number }>(), {
@@ -12,6 +13,7 @@ const props = withDefaults(defineProps<{ slides?: Slide[], interval?: number }>(
     { src: '/images/http-monitoring.png', alt: 'MavonEngine server monitoring dashboard: CPU, network and tick charts, world stats, players and logs', title: 'Live server monitoring', tag: '@mavonengine/http-monitoring' },
     { title: 'Chat', cmd: 'npx @mavonengine/cli install @mavonengine/chat', slot: 'CHAT SCREENSHOT', shot: '/static/plugin-chat.png', desc: 'In-game text chat with rate limiting, mutes, proximity chat, history and an admin API. Press Enter in the game to type.' },
     { src: '/baseScreenshot.jpg', alt: 'BASE Jump, a multiplayer MavonEngine demo', title: 'BASE Jump — multiplayer demo', tag: 'DEMO', href: 'airsports' },
+    { src: '/downpourScreenshot.jpg', alt: 'Downpour, a first person shooter made with MavonEngine: a dim industrial hall with rain falling through its skylights', title: 'Downpour — first person shooter', tag: 'DEMO', href: 'downpour' },
     { title: 'Player Accounts', cmd: 'npx @mavonengine/cli install @mavonengine/auth', slot: 'LOGIN SCREENSHOT', shot: '/static/plugin-auth-login.mp4', desc: 'Usernames and passwords, sessions, guest play and login rate limiting. Every player gets a stable account id.' },
     { title: 'Database', cmd: 'npx @mavonengine/cli install @mavonengine/sqlite', slot: 'DATABASE SCREENSHOT', shot: '/static/plugin-database.png', desc: 'SQLite on Node’s built-in node:sqlite, shared by every plugin, each with its own tables and migrations.' },
     { title: 'Mail', cmd: 'npx @mavonengine/cli install @mavonengine/mail', slot: 'MAIL SCREENSHOT', shot: '/static/plugin-mail.png', desc: 'Queued mail in a layout you can change, over SMTP or any nodemailer transport, retried when the mail server is down. A dev inbox to preview every mail is built in.' },
@@ -20,8 +22,9 @@ const props = withDefaults(defineProps<{ slides?: Slide[], interval?: number }>(
 })
 
 const { t } = useI18n()
-const { airsportsUrl } = useRuntimeConfig().public
-const slideHref = (s: Slide) => s.href === 'airsports' ? airsportsUrl as string : s.href
+const { airsportsUrl, downpourUrl } = useRuntimeConfig().public
+const demoHosts: Record<string, string> = { airsports: airsportsUrl as string, downpour: downpourUrl as string }
+const slideHref = (s: Slide) => s.href && (demoHosts[s.href] ?? s.href)
 const n = computed(() => props.slides.length)
 const idx = ref(0)
 let paused = false

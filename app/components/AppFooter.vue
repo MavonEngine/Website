@@ -2,7 +2,7 @@
 const { t } = useI18n()
 const localePath = useLocalePath()
 const year = new Date().getFullYear()
-const { airsportsUrl } = useRuntimeConfig().public
+const { airsportsUrl, downpourUrl } = useRuntimeConfig().public
 </script>
 
 <template>
@@ -66,6 +66,7 @@ const { airsportsUrl } = useRuntimeConfig().public
           </div>
           <a href="/demo/paper-train">Paper Train ({{ t('footer.singlePlayer') }})</a>
           <a :href="airsportsUrl">BASE Jump ({{ t('footer.multiplayer') }})</a>
+          <a :href="downpourUrl">Downpour ({{ t('footer.firstPersonShooter') }})</a>
         </nav>
 
         <nav

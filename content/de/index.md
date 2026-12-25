@@ -227,6 +227,11 @@ slides:
     title: BASE Jump — Multiplayer-Demo
     tag: DEMO
     href: airsports
+  - src: /downpourScreenshot.jpg
+    alt: "Downpour, ein Ego-Shooter mit MavonEngine: eine düstere Industriehalle, in die es durch die Oberlichter regnet"
+    title: Downpour — Ego-Shooter
+    tag: DEMO
+    href: downpour
   - title: Spieler-Accounts
     cmd: npx @mavonengine/cli install @mavonengine/auth
     slot: LOGIN-SCREENSHOT

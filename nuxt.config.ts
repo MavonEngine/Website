@@ -4,9 +4,11 @@ import { readFileSync } from 'node:fs'
 import glsl from 'vite-plugin-glsl'
 
 // The demos run on their own hosts, behind Caddy: BASE jump (the basejump container) on airsports.<the site's domain>,
+// the shooter (the downpour container) on downpour.<domain>,
 // the multiplayer template (the multiplayer container, what `npx @mavonengine/cli create` scaffolds) on demo.<domain>
 const siteUrl = new URL(/^https?:\/\//.test(process.env.NUXT_PUBLIC_SITE_URL ?? '') ? process.env.NUXT_PUBLIC_SITE_URL! : `https://${process.env.NUXT_PUBLIC_SITE_URL || 'localhost'}`)
 const airsportsUrl = `${siteUrl.protocol}//airsports.${siteUrl.host}`
+const downpourUrl = `${siteUrl.protocol}//downpour.${siteUrl.host}`
 const demoUrl = `${siteUrl.protocol}//demo.${siteUrl.host}`
 
 const glslEsbuildPlugin = {
@@ -57,6 +59,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       airsportsUrl,
+      downpourUrl,
       demoUrl
     }
   },
