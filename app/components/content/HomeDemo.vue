@@ -34,7 +34,7 @@ onMounted(() => {
       <div class="glass hud rounded-2xl p-2.5 shadow-[0_50px_140px_-50px_rgba(116,199,236,0.4)]">
         <div class="relative rounded-[10px] overflow-hidden">
           <iframe
-            :src="downpourUrl"
+            :src="`${downpourUrl}/?graphics=low`"
             :title="alt"
             loading="lazy"
             sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-popups-to-escape-sandbox"
